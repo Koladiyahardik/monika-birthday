@@ -62,10 +62,10 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 <style>
 #bloom{position:fixed;inset:0;z-index:39;overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 50% 40%,#3a1a40,#1a0f1f);transition:background .9s .5s}
 #bloom.go{background:rgba(26,15,31,0);pointer-events:none}
-.fl{position:absolute;left:0;top:0;width:var(--s);height:var(--s);color:var(--c);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.5s cubic-bezier(.55,0,.8,.3) var(--d),opacity 1.3s var(--d)}
+.fl{position:absolute;left:0;top:0;width:var(--s);height:var(--s);color:var(--c);transform:translate(var(--x),var(--y)) rotate(var(--rot));transition:transform 1.5s cubic-bezier(.55,0,.8,.3) var(--d),opacity 1.3s var(--d)}
 .fl svg{width:100%;height:100%;display:block;animation:breathe 3.2s ease-in-out infinite alternate;animation-delay:var(--b)}
 @keyframes breathe{from{transform:scale(.9) rotate(-6deg)}to{transform:scale(1.06) rotate(6deg)}}
-#bloom.go .fl{transform:translate(var(--tx),var(--ty)) rotate(calc(var(--r) + 260deg)) scale(.5);opacity:0}
+#bloom.go .fl{transform:translate(var(--tx),var(--ty)) rotate(calc(var(--rot) + 260deg)) scale(.5);opacity:0}
 .bcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,84vw);background:rgba(26,15,31,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,194,208,.35);border-radius:24px;padding:24px 20px;text-align:center;z-index:2;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .6s,opacity .5s}
 #bloom.go .bcard{transform:translate(-50%,-50%) scale(.6);opacity:0}
 .bcard h1{font-size:clamp(46px,13vw,64px);color:var(--gold)}
@@ -632,7 +632,7 @@ const bloom=$('bloom');
  for(let y=-step/2;y<H+step;y+=step*.78)for(let x=-step/2;x<W+step;x+=step*.82){
   const s=step*(1.05+Math.random()*.6),px=x+(Math.random()-.5)*step*.5,py=y+(Math.random()-.5)*step*.5,
     dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=(maxD*1.5)/d;
-  h+=`<div class="fl" style="--s:${s.toFixed(0)}px;--c:${cols[Math.random()*cols.length|0]};--x:${(px-s/2).toFixed(0)}px;--y:${(py-s/2).toFixed(0)}px;--r:${(Math.random()*360)|0}deg;--tx:${(px-s/2+dx*k).toFixed(0)}px;--ty:${(py-s/2+dy*k).toFixed(0)}px;--d:${(d/maxD*.45).toFixed(2)}s;--b:-${(Math.random()*3).toFixed(1)}s"><svg><use href="#${syms[Math.random()*syms.length|0]}"/></svg></div>`}
+  h+=`<div class="fl" style="--s:${s.toFixed(0)}px;--c:${cols[Math.random()*cols.length|0]};--x:${(px-s/2).toFixed(0)}px;--y:${(py-s/2).toFixed(0)}px;--rot:${(Math.random()*360)|0}deg;--tx:${(px-s/2+dx*k).toFixed(0)}px;--ty:${(py-s/2+dy*k).toFixed(0)}px;--d:${(d/maxD*.45).toFixed(2)}s;--b:-${(Math.random()*3).toFixed(1)}s"><svg><use href="#${syms[Math.random()*syms.length|0]}"/></svg></div>`}
  bloom.insertAdjacentHTML('afterbegin',h);}
 document.querySelectorAll('#bloom .nm').forEach(e=>e.textContent=NAME);
 let bloomed=false;
