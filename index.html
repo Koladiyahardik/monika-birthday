@@ -183,7 +183,8 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 
 <!-- 2. Cake -->
 <style>
-#s1{transition:background 1.2s}
+#s1{transition:background 1.2s;padding-top:max(84px,env(safe-area-inset-top));padding-bottom:44px}
+#s1 #ctitle{font-size:clamp(26px,7.4vw,40px)}
 .cakebox{position:relative;width:min(320px,82vw,44vh)}
 .cakebox::before{content:"";position:absolute;left:50%;top:22%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,190,90,.28),rgba(255,190,90,0) 60%);transition:opacity 1.2s;pointer-events:none}
 #s1.lit .cakebox::before{opacity:0}
@@ -205,7 +206,7 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 @keyframes hbpop{from{opacity:0;transform:scale(.7)}}
 #candles{transition:opacity .6s}.cut #candles{opacity:0}
 #hb h2{font-size:clamp(44px,12vw,72px);color:var(--gold);text-shadow:0 0 30px rgba(255,210,122,.45)}
-.bunt{position:absolute;left:0;right:0;top:0;width:100%;height:90px;transform:translateY(-110%);transition:transform 1.2s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.bunt{position:absolute;left:0;right:0;top:0;width:100%;height:72px;transform:translateY(-110%);transition:transform 1.2s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
 #s1.lit .bunt{transform:none}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .slide2{font:800 15px Nunito,sans-serif;color:var(--gold);background:rgba(255,210,122,.1);border:1px solid rgba(255,210,122,.5);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
@@ -225,8 +226,8 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
       <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
       <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#ffb0c1"/><stop offset=".55" stop-color="#ff8fa8"/><stop offset="1" stop-color="#e56f8c"/></linearGradient>
       <linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#ffe3ea"/><stop offset=".55" stop-color="#ffcbd7"/><stop offset="1" stop-color="#f0a9bb"/></linearGradient>
-      <clipPath id="clL"><rect x="-20" y="100" width="180" height="200"/></clipPath>
-      <clipPath id="clR"><rect x="160" y="100" width="180" height="200"/></clipPath>
+      <clipPath id="clL"><rect x="-20" y="100" width="181" height="200"/></clipPath>
+      <clipPath id="clR"><rect x="159" y="100" width="180" height="200"/></clipPath>
       <g id="cakeArt">
         <rect x="40" y="196" width="240" height="98" rx="12" fill="url(#gB)"/>
         <g><rect x="83" y="251" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(171 87 253)"/><rect x="67" y="255" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(87 71 257)"/><rect x="235" y="279" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(178 238 280)"/><rect x="196" y="226" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(165 200 227)"/><rect x="245" y="243" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(90 249 244)"/><rect x="87" y="229" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(55 90 230)"/><rect x="242" y="227" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(102 245 228)"/><rect x="230" y="274" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(180 234 275)"/><rect x="245" y="279" width="7" height="2.6" rx="1.3" fill="#9ad1ff" transform="rotate(21 248 281)"/><rect x="89" y="236" width="7" height="2.6" rx="1.3" fill="#9ad1ff" transform="rotate(3 92 237)"/><rect x="108" y="222" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(136 111 224)"/><rect x="260" y="263" width="7" height="2.6" rx="1.3" fill="#fff" transform="rotate(158 263 265)"/><rect x="259" y="263" width="7" height="2.6" rx="1.3" fill="#fff" transform="rotate(100 263 264)"/><rect x="92" y="281" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(41 95 282)"/><rect x="74" y="258" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(0 78 259)"/><rect x="259" y="259" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(53 262 260)"/><rect x="237" y="282" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(122 240 283)"/><rect x="156" y="227" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(87 160 228)"/><rect x="95" y="279" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(37 99 280)"/><rect x="202" y="277" width="7" height="2.6" rx="1.3" fill="#fff" transform="rotate(76 205 278)"/><rect x="265" y="274" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(132 269 275)"/><rect x="267" y="273" width="7" height="2.6" rx="1.3" fill="#9ad1ff" transform="rotate(102 270 274)"/><rect x="56" y="224" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(120 60 225)"/><rect x="260" y="249" width="7" height="2.6" rx="1.3" fill="#c9a7ff" transform="rotate(93 264 250)"/><rect x="68" y="228" width="7" height="2.6" rx="1.3" fill="#a6f0c6" transform="rotate(50 71 229)"/><rect x="267" y="259" width="7" height="2.6" rx="1.3" fill="#ffd27a" transform="rotate(122 270 260)"/></g>
