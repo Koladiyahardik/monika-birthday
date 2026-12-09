@@ -186,7 +186,7 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 #s0b{background:repeating-linear-gradient(90deg,#efe5fb 0 36px,#fff9ef 36px 72px);color:#3b2433;justify-content:flex-start;padding:0;gap:0;overflow:hidden}
 #s0b .rbunt{width:100%;height:clamp(56px,13vw,84px);flex:none}
 #s0b{--sw0:min(560px,112vw);--sh:calc(var(--sw0) * .738)}
-#s0b .rtext{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:calc(var(--sh) * .78)}
+#s0b .rtext{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:calc(var(--sh) * .78)}
 #s0b .look{font:700 clamp(22px,6vw,30px) Caveat,cursive;color:#e0457b;transform:rotate(-4deg)}
 #s0b h1{font:400 clamp(40px,11vw,64px)/1.02 "DM Serif Display",Georgia,serif;color:#3b2433;margin:0}
 #s0b h1 em{display:block;font-style:italic;color:#e0457b}
@@ -211,9 +211,31 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 #s0b .rtext>*{animation:rise .8s ease-out backwards}#s0b .rtext>*:nth-child(2){animation-delay:.15s}#s0b .rtext>*:nth-child(3){animation-delay:.3s}#s0b .rtext>*:nth-child(4){animation-delay:.45s}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 #s0b .rbunt{animation:drop 1s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes drop{from{transform:translateY(-100%)}}
+
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.dk{position:absolute;inset:0;z-index:10;background:radial-gradient(120% 90% at 50% 45%,#1c1024,#0c0710);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#f3dbe6;text-align:center;padding:24px;
+  -webkit-mask-image:radial-gradient(circle at 0 0,transparent calc(var(--r) - 30vmax),#000 var(--r));mask-image:radial-gradient(circle at 0 0,transparent calc(var(--r) - 30vmax),#000 var(--r))}
+.dk.go{--r:260vmax;opacity:0;pointer-events:none;transition:--r 2.6s cubic-bezier(.5,0,.3,1),opacity .7s 2.1s}
+.dk .bulb{width:62px;animation:swing 2.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes swing{50%{transform:rotate(6deg)}}
+.dk p{margin:0}.dk .h{font:700 clamp(26px,7vw,34px) Caveat,cursive;color:#ffd9a0}
+.sun{position:absolute;left:-35vmax;top:-35vmax;width:90vmax;height:90vmax;border-radius:50%;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.6s .3s;
+  background:radial-gradient(circle,rgba(255,244,200,.95) 0 9%,rgba(255,226,150,.55) 20%,rgba(255,214,140,.18) 42%,rgba(255,214,140,0) 62%)}
+.rays{position:absolute;left:-35vmax;top:-35vmax;width:90vmax;height:90vmax;border-radius:50%;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s .5s;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,180,.28) 0 4deg,rgba(255,236,180,0) 4deg 13deg);
+  -webkit-mask-image:radial-gradient(circle,#000 10%,transparent 68%);mask-image:radial-gradient(circle,#000 10%,transparent 68%);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s0b.lit .sun{opacity:.6}#s0b.lit .rays{opacity:1}
+#s0b:not(.lit) .rb,#s0b:not(.lit) .rbear,#s0b:not(.lit) .rg,#s0b:not(.lit) .rq,#s0b:not(.lit) .rtext>*,#s0b:not(.lit) .rbunt{animation:none}
 @media (max-height:700px){#s0b h1{font-size:clamp(34px,9vw,52px)}#s0b{--sw0:min(480px,100vw)}}
 </style>
 <section class="scene" id="s0b">
+  <div class="sun"></div><div class="rays"></div>
+  <div class="dk" id="dk" role="button" tabindex="0" aria-label="Turn on the light">
+    <svg class="bulb" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 0v34" stroke="#6b5a66" stroke-width="2"/><rect x="22" y="32" width="16" height="12" rx="2" fill="#8d7b86"/><path d="M30 44c-14 0-22 10-22 22 0 9 5 14 9 19 2 3 3 6 3 9h20c0-3 1-6 3-9 4-5 9-10 9-19 0-12-8-22-22-22z" fill="#3a2d38" stroke="#6b5a66" stroke-width="1.5"/><path d="M24 98h12M25 103h10" stroke="#8d7b86" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="h">Hmm… it’s a little dark in here</p>
+    <p class="tap">tap to let the sunshine in ☀️</p>
+  </div>
   <svg class="rbunt" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><defs>
     <pattern id="pf0" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#ffd98a"/><circle cx="4" cy="4" r="1.6" fill="#fff"/></pattern>
     <pattern id="pf1" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#a8e6d3"/><rect width="3" height="6" fill="#d3f4ea"/></pattern>
@@ -324,7 +346,6 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
   </svg>
   <svg id="knife" viewBox="0 0 34 150" aria-hidden="true"><rect x="12" y="0" width="10" height="46" rx="4" fill="#7a4a2a"/><rect x="10" y="44" width="14" height="6" rx="2" fill="#c9a26b"/><path d="M11 50h12v80q0 14-12 18z" fill="#dfe6ee"/><path d="M17 52v90" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>
   </div>
-  <div class="ctrl" id="ctrl"><button class="slide2" id="micb">🎤 Or blow into your phone</button></div>
   <div id="hb"><h2 class="script">Happy Birthday, <span class="nm"></span>!</h2>
     <button class="btn" id="cutb">Now cut the cake 🔪</button>
     <button class="btn" id="b1" style="display:none">Let’s go →</button></div>
@@ -541,7 +562,7 @@ $('dots').innerHTML=scenes.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 let cur=0;
 function go(id){const n=scenes.findIndex(x=>x.id===id);scenes[cur].classList.remove('on');cur=n;scenes[n].classList.add('on');
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===n));
-  if(id==='s4')typeLetter();if(id==='s0b')setTimeout(()=>{burst(innerWidth/2,innerHeight*.3,110,true)},500);}
+  if(id==='s4')typeLetter();}
 
 /* starry sky */
 const sky=$('sky'),sc=sky.getContext('2d');let stars=[];
@@ -664,6 +685,10 @@ $('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 
 /* 1b party room */
 $('moreb').addEventListener('click',()=>go('s1'));
+function sunIn(){const d=$('dk');if(d.classList.contains('go'))return;d.classList.add('go');$('s0b').classList.add('lit');popSound();
+  setTimeout(()=>burst(innerWidth*.5,innerHeight*.32,120,true),1500);setTimeout(()=>d.remove(),3200)}
+$('dk').addEventListener('click',sunIn);
+$('dk').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sunIn()}});
 /* 2 candles */
 const CX=[106,133,160,187,214];let lit=CX.length;
 $('plq').textContent=NAME;
@@ -679,7 +704,7 @@ $('candles').innerHTML=CX.map((x,i)=>{const h=i%2?40:48,top=130-h,col=['#9ad1ff'
   <circle class="smoke" cx="${x}" cy="${top-10}" r="5" fill="#ddd"/></g>`}).join('');
 function blow(g){if(g.classList.contains('out'))return;g.classList.add('out');lit--;
   if(!lit){const r=$('cake').getBoundingClientRect();
-    setTimeout(()=>{$('s1').classList.add('lit');$('ctrl').style.display='none';
+    setTimeout(()=>{$('s1').classList.add('lit');
       $('ctitle').textContent='Your wish is on its way ♡';$('csub').textContent='';
       burst(r.left+r.width/2,r.top+r.height*.3,200);$('hb').classList.add('show');rain(4);playHB()},400)}}
 /* Happy Birthday tune (traditional melody) */
@@ -691,17 +716,6 @@ function playHB(){if(!bellFn||!actx||muted)return;
   for(const [m,d] of N){bellFn(m,t,.85,1.6);bellFn(m+12,t,.12,.8);t+=d*B}
   for(const [m,b] of BASS)bellFn(m,st+b*B,.5,2.4);
   songUntil=t+.6}
-/* mic: blow for real */
-$('micb').addEventListener('click',async()=>{const b=$('micb');
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
-    const ctx=actx||new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=512;
-    ctx.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);let loud=0;
-    b.textContent='Blow now… 💨';b.disabled=true;
-    const tick=()=>{an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const x=(v-128)/128;sum+=x*x}
-      const rms=Math.sqrt(sum/buf.length);
-      if(rms>.16){if(++loud>6){loud=0;const g=document.querySelector('.candle:not(.out)');if(g)blow(g)}}else loud=Math.max(0,loud-1);
-      if(lit>0)requestAnimationFrame(tick);else st.getTracks().forEach(t=>t.stop())};tick();
-  }catch(e){b.textContent='Mic not available here, just tap the candles';b.disabled=true}});
 /* cut the cake */
 $('cutb').addEventListener('click',()=>{$('cutb').style.display='none';$('knife').classList.add('go');
   setTimeout(()=>{$('cakebox').classList.add('cut');const r=$('cake').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.6,120,true);popSound()},650);
