@@ -505,24 +505,110 @@ h1,h2{font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
 
 <!-- 4. Gift -->
 <style>
-.gift{width:min(220px,60vw);cursor:pointer;overflow:visible}
-.gift .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
-.gift.shake{animation:shake .45s}
-@keyframes shake{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
-.gift.open .lid{transform:translate(70px,-90px) rotate(28deg)}
-#gcount{font:700 24px Caveat;color:var(--gold);min-height:32px}
+#s3{overflow-x:hidden;gap:clamp(10px,2vh,22px)}
+.gstage{position:relative;width:min(280px,72vw,35vh);padding-top:calc(min(280px,72vw,35vh) * .66)}
+.gift3d{position:relative;z-index:3;display:block;width:100%;overflow:visible;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.gift3d.shake{animation:gshake .5s}
+@keyframes gshake{15%{transform:rotate(-6deg) translateY(-4px)}30%{transform:rotate(5deg)}45%{transform:rotate(-4deg) translateY(-2px)}60%{transform:rotate(3deg)}80%{transform:rotate(-1deg)}}
+.gift3d:not(.open){animation:gidle 2.4s ease-in-out infinite}
+@keyframes gidle{0%,80%,100%{transform:none}86%{transform:rotate(-2deg)}92%{transform:rotate(2deg)}}
+#glid{transform-box:view-box;transform-origin:125px 80px;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .6s .5s}
+.gift3d.open #glid{transform:translate(90px,-190px) rotate(38deg);opacity:0}
+.gglow{position:absolute;left:50%;bottom:30%;width:150%;aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,226,140,.75),rgba(255,180,120,.25) 35%,rgba(255,180,120,0) 65%);opacity:0;transition:opacity .6s}
+.gstage.c1 .gglow{opacity:.35}.gstage.c2 .gglow{opacity:.6}.gstage.op .gglow{opacity:1}
+.grays{position:absolute;left:50%;bottom:44%;width:240%;aspect-ratio:1;transform:translate(-50%,50%) scale(.2);z-index:1;pointer-events:none;opacity:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,232,160,.55) 0 5deg,rgba(255,232,160,0) 5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 62%);mask-image:radial-gradient(circle,#000 8%,transparent 62%);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.9,.3,1)}
+.gstage.op .grays{opacity:1;transform:translate(-50%,50%) scale(1);animation:gspin 24s linear infinite}
+@keyframes gspin{to{transform:translate(-50%,50%) scale(1) rotate(360deg)}}
+.gpol{position:absolute;left:50%;top:-6%;width:78%;z-index:2;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));
+  transform:translate(-50%,70%) scale(.3);opacity:0;transition:transform 1.3s cubic-bezier(.25,1.5,.45,1),opacity .35s}
+.gpol svg{display:block;width:100%;overflow:visible}
+.gpol .tht{transform-box:fill-box;transform-origin:50% 60%;animation:hbeat 1.3s ease-in-out infinite}
+.gstage.op .gpol{opacity:1;transform:translate(-50%,23%) scale(1)}
+.gstage.front .gpol{z-index:4}
+.gpol.float svg{transform-origin:50% 95%;animation:tsway 3.2s ease-in-out infinite}
+@keyframes tsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+#gcount{font:700 24px Caveat;color:var(--gold);min-height:32px;margin:0}
+.gmsg{margin:0;font:700 clamp(24px,6.6vw,32px)/1.15 Caveat,cursive;color:var(--pink);text-align:center;opacity:0;transform:translateY(10px);transition:all .8s}
+.gmsg.on{opacity:1;transform:none}
+#b3{display:none}#b3.on{display:inline-block;animation:hbpop .7s cubic-bezier(.2,1.6,.4,1)}
+.bfly{position:fixed;left:0;top:0;width:34px;height:28px;z-index:45;pointer-events:none}
+.bfly .w{transform-box:fill-box;animation:flap .18s ease-in-out infinite alternate}
+.bfly .wl{transform-origin:100% 50%}.bfly .wr{transform-origin:0% 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
 </style>
 <section class="scene" id="s3">
-  <div><h2 class="lead">I have a gift for you</h2><p class="sub" style="margin:8px auto 0">Tap the box 3 times to open it</p></div>
-  <svg class="gift" id="gift" viewBox="0 0 220 220" role="button" aria-label="Gift box">
-    <ellipse cx="110" cy="208" rx="90" ry="9" fill="#000" opacity=".3"/>
-    <rect x="28" y="96" width="164" height="110" rx="8" fill="#ff5c7f"/>
-    <rect x="28" y="96" width="164" height="110" rx="8" fill="url(#shine)"/>
-    <rect x="98" y="96" width="24" height="110" fill="#ffd27a"/>
-    <g class="lid"><rect x="18" y="70" width="184" height="32" rx="7" fill="#ff7d97"/><rect x="98" y="70" width="24" height="32" fill="#ffe2a3"/>
-      <path d="M110 70c-30-36-62-20-44-4 10 8 30 6 44 4zm0 0c30-36 62-20 44-4-10 8-30 6-44 4z" fill="#ffd27a"/><circle cx="110" cy="68" r="8" fill="#ffbe4d"/></g>
-  </svg>
-  <div id="gcount">tap tap tap…</div>
+  <div><h2 class="lead">I have a gift for you</h2><p class="sub" id="gsub" style="margin:8px auto 0">Tap the box 3 times to open it</p></div>
+  <div class="gstage" id="gstage">
+    <div class="grays"></div><div class="gglow"></div>
+    <div class="gpol" id="gpol"><svg viewBox="0 0 200 230" aria-label="Teddy bear with a heart"><defs>
+  <filter id="tfur" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="tgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .08  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <radialGradient id="tf1" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#f7c58c"/><stop offset=".5" stop-color="#d9934b"/><stop offset="1" stop-color="#9c5a24"/></radialGradient>
+  <radialGradient id="tf2" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#eeb779"/><stop offset=".6" stop-color="#cc8441"/><stop offset="1" stop-color="#8f501e"/></radialGradient>
+  <radialGradient id="tmz" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#fff3e2"/><stop offset="1" stop-color="#e9c294"/></radialGradient>
+  <radialGradient id="tpd" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#fbe0c4"/><stop offset="1" stop-color="#d9a57a"/></radialGradient>
+  <radialGradient id="tey" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5e4032"/><stop offset="1" stop-color="#0e0604"/></radialGradient>
+  <radialGradient id="tno" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7d4c38"/><stop offset="1" stop-color="#1e0e08"/></radialGradient>
+  <radialGradient id="tht" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff8197"/><stop offset=".55" stop-color="#e2294f"/><stop offset="1" stop-color="#9c0f30"/></radialGradient>
+  <linearGradient id="tbw" x1="0" x2="1"><stop offset="0" stop-color="#e06a8e"/><stop offset=".5" stop-color="#ff9fbb"/><stop offset="1" stop-color="#d45a80"/></linearGradient>
+  <filter id="tb2"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+  <g filter="url(#tfur)">
+    <circle cx="52" cy="40" r="21" fill="url(#tf2)"/><circle cx="148" cy="40" r="21" fill="url(#tf2)"/>
+    <ellipse cx="64" cy="204" rx="26" ry="20" fill="url(#tf2)"/><ellipse cx="136" cy="204" rx="26" ry="20" fill="url(#tf2)"/>
+    <ellipse cx="100" cy="160" rx="56" ry="52" fill="url(#tf1)"/>
+    <ellipse cx="100" cy="76" rx="60" ry="53" fill="url(#tf1)"/>
+  </g>
+  <g opacity=".55"><ellipse cx="100" cy="160" rx="56" ry="52" fill="#fff" filter="url(#tgrain)"/><ellipse cx="100" cy="76" rx="60" ry="53" fill="#fff" filter="url(#tgrain)"/></g>
+  <circle cx="52" cy="40" r="11" fill="url(#tpd)"/><circle cx="148" cy="40" r="11" fill="url(#tpd)"/>
+  <ellipse cx="64" cy="210" rx="15" ry="10" fill="url(#tpd)"/><ellipse cx="136" cy="210" rx="15" ry="10" fill="url(#tpd)"/>
+  <g fill="#c98a68"><circle cx="56" cy="203" r="3"/><circle cx="64" cy="200.5" r="3"/><circle cx="72" cy="203" r="3"/><circle cx="128" cy="203" r="3"/><circle cx="136" cy="200.5" r="3"/><circle cx="144" cy="203" r="3"/></g>
+  <ellipse cx="100" cy="96" rx="25" ry="18.5" fill="url(#tmz)"/>
+  <path d="M74 60q8-6 15-1M111 59q7-5 15 1" stroke="#7a4626" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="78" cy="74" rx="7" ry="8.2" fill="url(#tey)"/><ellipse cx="122" cy="74" rx="7" ry="8.2" fill="url(#tey)"/>
+  <circle cx="80.5" cy="70.5" r="2.7" fill="#fff"/><circle cx="124.5" cy="70.5" r="2.7" fill="#fff"/><circle cx="76" cy="78" r="1.2" fill="#fff" opacity=".8"/><circle cx="120" cy="78" r="1.2" fill="#fff" opacity=".8"/>
+  <ellipse cx="100" cy="89" rx="8.5" ry="6" fill="url(#tno)"/><ellipse cx="97.5" cy="87" rx="3" ry="1.6" fill="#fff" opacity=".55"/>
+  <path d="M100 95v6M91 104q9 8 18 0" stroke="#3a2014" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="66" cy="96" rx="10" ry="6" fill="#f0727e" opacity=".5" filter="url(#tb2)"/><ellipse cx="134" cy="96" rx="10" ry="6" fill="#f0727e" opacity=".5" filter="url(#tb2)"/>
+  <g transform="translate(100 124)"><path d="M0 0C-10-12-28-12-26 0-24 10-10 6 0 0z" fill="url(#tbw)"/><path d="M0 0C10-12 28-12 26 0 24 10 10 6 0 0z" fill="url(#tbw)"/><ellipse rx="6" ry="5" fill="#d45a80"/><ellipse cx="-1.8" cy="-1.6" rx="2.2" ry="1.2" fill="#fff" opacity=".6"/></g>
+  <g class="tht"><path d="M100 196C70 176 52 162 52 144c0-13 10-22 22-22 10 0 19 6 26 15 7-9 16-15 26-15 12 0 22 9 22 22 0 18-18 32-48 52z" fill="url(#tht)"/>
+    <path d="M100 189C74 172 59 160 59 145c0-9 7-16 15-16 9 0 17 6 26 16 9-10 17-16 26-16 8 0 15 7 15 16 0 15-15 27-41 44z" fill="none" stroke="#ffd0d8" stroke-width="1.4" stroke-dasharray="3 3" opacity=".8"/>
+    <ellipse cx="74" cy="138" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 74 138)"/>
+    <text x="100" y="160" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" fill="#fff">Love you</text></g>
+  <g filter="url(#tfur)"><ellipse cx="50" cy="162" rx="15" ry="21" fill="url(#tf2)" transform="rotate(-30 50 162)"/><ellipse cx="150" cy="162" rx="15" ry="21" fill="url(#tf2)" transform="rotate(30 150 162)"/></g>
+  <ellipse cx="58" cy="172" rx="7.5" ry="6.5" fill="url(#tpd)" opacity=".9"/><ellipse cx="142" cy="172" rx="7.5" ry="6.5" fill="url(#tpd)" opacity=".9"/>
+</svg></div>
+    <svg class="gift3d" id="gift" viewBox="0 0 240 230" role="button" aria-label="Gift box"><defs>
+      <linearGradient id="gpF" x1="0" x2="1"><stop offset="0" stop-color="#ffa6bd"/><stop offset=".5" stop-color="#f47a9a"/><stop offset="1" stop-color="#e2628a"/></linearGradient>
+      <linearGradient id="gpS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d95c80"/><stop offset="1" stop-color="#ad3f66"/></linearGradient>
+      <linearGradient id="gpT" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffc6d4"/><stop offset="1" stop-color="#ffb0c4"/></linearGradient>
+      <linearGradient id="gdR" x1="0" x2="1"><stop offset="0" stop-color="#e9b24c"/><stop offset=".45" stop-color="#ffe49a"/><stop offset="1" stop-color="#dca240"/></linearGradient>
+      <linearGradient id="gdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04e"/><stop offset="1" stop-color="#b9842c"/></linearGradient>
+      <radialGradient id="gdL" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#fff0bf"/><stop offset=".5" stop-color="#f5c65e"/><stop offset="1" stop-color="#c38a2c"/></radialGradient>
+      <radialGradient id="gIn" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffcf7a"/><stop offset="1" stop-color="#8a2f52"/></radialGradient></defs>
+      <ellipse cx="128" cy="216" rx="100" ry="10" fill="#000" opacity=".35"/>
+      <path d="M40 110 80 90H210L170 110z" fill="url(#gIn)"/>
+      <rect x="40" y="110" width="130" height="100" rx="3" fill="url(#gpF)"/><circle cx="52" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="52" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="52" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="52" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="52" cy="196" r="3" fill="#fff" opacity=".55"/><circle cx="70" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="70" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="70" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="70" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="70" cy="196" r="3" fill="#fff" opacity=".55"/><circle cx="88" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="88" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="88" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="88" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="88" cy="196" r="3" fill="#fff" opacity=".55"/><circle cx="124" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="124" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="124" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="124" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="124" cy="196" r="3" fill="#fff" opacity=".55"/><circle cx="142" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="142" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="142" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="142" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="142" cy="196" r="3" fill="#fff" opacity=".55"/><circle cx="160" cy="124" r="3" fill="#fff" opacity=".55"/><circle cx="160" cy="142" r="3" fill="#fff" opacity=".55"/><circle cx="160" cy="160" r="3" fill="#fff" opacity=".55"/><circle cx="160" cy="178" r="3" fill="#fff" opacity=".55"/><circle cx="160" cy="196" r="3" fill="#fff" opacity=".55"/>
+      <path d="M170 110 210 90V190L170 210z" fill="url(#gpS)"/><circle cx="178" cy="128.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="178" cy="148.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="178" cy="176.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="178" cy="196.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="187" cy="123.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="187" cy="143.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="187" cy="171.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="187" cy="191.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="196" cy="119.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="196" cy="139.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="196" cy="167.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="196" cy="187.0" r="2.4" fill="#fff" opacity=".35"/><circle cx="205" cy="114.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="205" cy="134.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="205" cy="162.5" r="2.4" fill="#fff" opacity=".35"/><circle cx="205" cy="182.5" r="2.4" fill="#fff" opacity=".35"/>
+      <rect x="96" y="110" width="20" height="100" fill="url(#gdR)"/><path d="M170 150 210 130v13L170 163z" fill="url(#gdS)"/>
+      <path d="M40 110h130" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <g id="glid">
+        <rect x="32" y="88" width="146" height="26" rx="3" fill="url(#gpF)"/><path d="M178 88 218 68V94L178 114z" fill="url(#gpS)"/>
+        <path d="M32 88 72 68H218L178 88z" fill="url(#gpT)"/>
+        <rect x="96" y="88" width="20" height="26" fill="url(#gdR)"/><path d="M96 88 136 68h20l-40 20z" fill="url(#gdR)"/><path d="M178 98 218 78v10L178 108z" fill="url(#gdS)"/>
+        <path d="M32 88h146" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+        <g transform="translate(126 76)"><path d="M0 0C-18-30-56-26-42-4-34 8-14 4 0 0z" fill="url(#gdL)"/><path d="M0 0C18-30 56-26 42-4 34 8 14 4 0 0z" fill="url(#gdL)"/>
+          <path d="M0 0C-12-18-34-16-32-6M0 0C12-18 34-16 32-6" stroke="#b9842c" stroke-width="1.6" fill="none"/>
+          <path d="M-4 3-16 26-8 24-5 32 0 6zM4 3 17 25 9 24 7 32 0 6z" fill="url(#gdS)"/>
+          <ellipse rx="8" ry="6.5" fill="#f0bd55"/><ellipse cx="-2.5" cy="-2.2" rx="3" ry="1.8" fill="#fff" opacity=".6"/></g>
+      </g>
+    </svg>
+  </div>
+  <p id="gcount">tap tap tap…</p>
+  <p class="gmsg" id="gmsg">The best gift I ever got… is you ♡</p>
+  <button class="btn" id="b3">Read my letter →</button>
 </section>
 
 <!-- 5. Letter -->
@@ -894,12 +980,27 @@ $('b2c').addEventListener('click',()=>go('s3'));
 findPhotos();
 
 /* 4 gift */
-let taps=0;const msgs=['tap tap tap…','once more…','okay, open it!'];
-$('gift').addEventListener('click',()=>{const g=$('gift');if(taps>=3)return;taps++;
+let taps=0;const msgs=['tap tap tap…','ooh, it’s glowing… once more!','okay, open it!'];
+function chime(){if(!bellFn||!actx||muted)return;const t=actx.currentTime+.05;[72,76,79,84,88].forEach((m,i)=>bellFn(m,t+i*.09,.6,1.6))}
+function butterflies(cx,cy){const C=[['#ffb3c6','#ff7d9c'],['#c9b3ee','#9f82dc'],['#ffe08a','#f0b84a'],['#9ad1ff','#5fa8e8'],['#a6f0c6','#5fcf9e'],['#ffc2a8','#ff9a76']];
+  C.forEach(([a,b],i)=>{const el=document.createElement('div');el.className='bfly';
+    el.innerHTML=`<svg viewBox="0 0 34 28"><g class="w wl"><path d="M17 14C10 2 1 2 2 9s8 6 15 5z" fill="${a}"/><path d="M17 15c-6 1-12 4-10 9s8-2 10-9z" fill="${b}"/><circle cx="8" cy="8" r="2" fill="#fff" opacity=".6"/></g><g class="w wr"><path d="M17 14c7-12 16-12 15-5s-8 6-15 5z" fill="${a}"/><path d="M17 15c6 1 12 4 10 9s-8-2-10-9z" fill="${b}"/><circle cx="26" cy="8" r="2" fill="#fff" opacity=".6"/></g><rect x="16" y="7" width="2" height="15" rx="1" fill="#5a3a4a"/></svg>`;
+    document.body.appendChild(el);const t0=performance.now(),dir=i%2?1:-1,sp=.9+Math.random()*.6,amp=30+Math.random()*40,life=3200+Math.random()*1200,ph=Math.random()*6;
+    (function fly(now){const t=(now-t0)/life;if(t>=1){el.remove();return}
+      const x=cx+dir*(t*innerWidth*.45*sp)+Math.sin(t*9+ph)*amp,y=cy-t*innerHeight*.75*sp+Math.cos(t*7+ph)*18;
+      el.style.transform=`translate(${x-17}px,${y-14}px) rotate(${dir*12+Math.sin(t*12)*14}deg) scale(${.7+Math.min(t*3,1)*.5})`;el.style.opacity=t>.8?(1-t)*5:1;
+      requestAnimationFrame(fly)})(t0)})}
+$('gift').addEventListener('click',()=>{const g=$('gift'),st=$('gstage');if(taps>=3)return;taps++;
   g.classList.remove('shake');void g.getBoundingClientRect();
-  if(taps<3){g.classList.add('shake');$('gcount').textContent=msgs[taps]}
-  else{g.classList.add('open');$('gcount').textContent='Surprise!';const r=g.getBoundingClientRect();
-    burst(r.left+r.width/2,r.top+r.height*.4,160,true);setTimeout(()=>go('s4'),1700)}});
+  const r=g.getBoundingClientRect();
+  if(taps<3){g.classList.add('shake');st.classList.add('c'+taps);$('gcount').textContent=msgs[taps];popSound();burst(r.left+r.width/2,r.top+r.height*.4,30,false)}
+  else{g.classList.add('open');st.classList.add('op');$('gcount').textContent='';$('gsub').textContent='';popSound();chime();
+    const ox=r.left+r.width*.52,oy=r.top+r.height*.42;
+    burst(ox,oy,180,true);setTimeout(()=>butterflies(ox,oy),250);
+    setTimeout(()=>{st.classList.add('front');$('gpol').classList.add('float')},1300);
+    setTimeout(()=>{$('gmsg').classList.add('on');rain(3)},1700);
+    setTimeout(()=>$('b3').classList.add('on'),2500)}});
+$('b3').addEventListener('click',()=>go('s4'));
 
 /* 5 letter typewriter */
 let typed=false;
